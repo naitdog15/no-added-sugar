@@ -1,0 +1,797 @@
+{
+  "entity.pig.baby_ambient": {
+    "subtitle": "subtitles.entity.baby_pig.ambient",
+    "sounds": [
+      {
+        "name": "noaddedsugar:mob/pig/baby_pig/ambient1",
+        "pitch": 0.75
+      },
+      {
+        "name": "noaddedsugar:mob/pig/baby_pig/ambient2",
+        "pitch": 0.75
+      },
+      {
+        "name": "noaddedsugar:mob/pig/baby_pig/ambient3",
+        "pitch": 0.75
+      },
+      {
+        "name": "noaddedsugar:mob/pig/baby_pig/ambient4",
+        "pitch": 0.75
+      },
+      {
+        "name": "noaddedsugar:mob/pig/baby_pig/ambient5",
+        "pitch": 0.75
+      },
+      {
+        "name": "noaddedsugar:mob/pig/baby_pig/ambient6",
+        "pitch": 0.75
+      }
+    ]
+  },
+  "entity.pig.baby_hurt": {
+    "subtitle": "subtitles.entity.baby_pig.hurt",
+    "sounds": [
+      {
+        "name": "noaddedsugar:mob/pig/baby_pig/hit1",
+        "pitch": 0.75
+      },
+      {
+        "name": "noaddedsugar:mob/pig/baby_pig/hit2",
+        "pitch": 0.75
+      },
+      {
+        "name": "noaddedsugar:mob/pig/baby_pig/hit3",
+        "pitch": 0.75
+      }
+    ]
+  },
+  "entity.pig.baby_death": {
+    "subtitle": "subtitles.entity.baby_pig.death",
+    "sounds": [
+      {
+        "name": "noaddedsugar:mob/pig/baby_pig/death",
+        "pitch": 0.75
+      }
+    ]
+  },
+  "entity.pig.baby_warm_ambient": {
+    "subtitle": "subtitles.entity.baby_pig.ambient",
+    "sounds": [
+      {
+        "name": "noaddedsugar:mob/pig/baby_pig/ambient1",
+        "volume": 0.9,
+        "pitch": 0.81
+      },
+      {
+        "name": "noaddedsugar:mob/pig/baby_pig/ambient2",
+        "volume": 0.9,
+        "pitch": 0.81
+      },
+      {
+        "name": "noaddedsugar:mob/pig/baby_pig/ambient3",
+        "volume": 0.9,
+        "pitch": 0.81
+      },
+      {
+        "name": "noaddedsugar:mob/pig/baby_pig/ambient4",
+        "volume": 0.9,
+        "pitch": 0.81
+      },
+      {
+        "name": "noaddedsugar:mob/pig/baby_pig/ambient5",
+        "volume": 0.9,
+        "pitch": 0.81
+      },
+      {
+        "name": "noaddedsugar:mob/pig/baby_pig/ambient6",
+        "volume": 0.9,
+        "pitch": 0.81
+      }
+    ]
+  },
+  "entity.pig.baby_warm_hurt": {
+    "subtitle": "subtitles.entity.baby_pig.hurt",
+    "sounds": [
+      {
+        "name": "noaddedsugar:mob/pig/baby_pig/hit1",
+        "volume": 0.92,
+        "pitch": 0.825
+      },
+      {
+        "name": "noaddedsugar:mob/pig/baby_pig/hit2",
+        "volume": 0.92,
+        "pitch": 0.825
+      },
+      {
+        "name": "noaddedsugar:mob/pig/baby_pig/hit3",
+        "volume": 0.92,
+        "pitch": 0.825
+      }
+    ]
+  },
+  "entity.pig.baby_warm_death": {
+    "subtitle": "subtitles.entity.baby_pig.death",
+    "sounds": [
+      {
+        "name": "noaddedsugar:mob/pig/baby_pig/death",
+        "volume": 0.92,
+        "pitch": 0.81
+      }
+    ]
+  },
+  "entity.pig.baby_cold_ambient": {
+    "subtitle": "subtitles.entity.baby_pig.ambient",
+    "sounds": [
+      {
+        "name": "noaddedsugar:mob/pig/baby_pig/ambient1",
+        "volume": 1.15,
+        "pitch": 0.49
+      },
+      {
+        "name": "noaddedsugar:mob/pig/baby_pig/ambient2",
+        "volume": 1.15,
+        "pitch": 0.49
+      },
+      {
+        "name": "noaddedsugar:mob/pig/baby_pig/ambient3",
+        "volume": 1.15,
+        "pitch": 0.49
+      },
+      {
+        "name": "noaddedsugar:mob/pig/baby_pig/ambient4",
+        "volume": 1.15,
+        "pitch": 0.49
+      },
+      {
+        "name": "noaddedsugar:mob/pig/baby_pig/ambient5",
+        "volume": 1.15,
+        "pitch": 0.49
+      },
+      {
+        "name": "noaddedsugar:mob/pig/baby_pig/ambient6",
+        "volume": 1.15,
+        "pitch": 0.49
+      }
+    ]
+  },
+  "entity.pig.baby_cold_hurt": {
+    "subtitle": "subtitles.entity.baby_pig.hurt",
+    "sounds": [
+      {
+        "name": "noaddedsugar:mob/pig/baby_pig/hit1",
+        "volume": 1.15,
+        "pitch": 0.49
+      },
+      {
+        "name": "noaddedsugar:mob/pig/baby_pig/hit2",
+        "volume": 1.15,
+        "pitch": 0.49
+      },
+      {
+        "name": "noaddedsugar:mob/pig/baby_pig/hit3",
+        "volume": 1.15,
+        "pitch": 0.49
+      }
+    ]
+  },
+  "entity.pig.baby_cold_death": {
+    "subtitle": "subtitles.entity.baby_pig.death",
+    "sounds": [
+      {
+        "name": "noaddedsugar:mob/pig/baby_pig/death",
+        "volume": 1.15,
+        "pitch": 0.47
+      }
+    ]
+  },
+  "entity.pig.baby_step": {
+    "subtitle": "subtitles.block.generic.footsteps",
+    "sounds": [
+      {
+        "name": "noaddedsugar:mob/pig/baby_pig/step1",
+        "pitch": 0.75
+      },
+      {
+        "name": "noaddedsugar:mob/pig/baby_pig/step2",
+        "pitch": 0.75
+      },
+      {
+        "name": "noaddedsugar:mob/pig/baby_pig/step3",
+        "pitch": 0.75
+      },
+      {
+        "name": "noaddedsugar:mob/pig/baby_pig/step4",
+        "pitch": 0.75
+      },
+      {
+        "name": "noaddedsugar:mob/pig/baby_pig/step5",
+        "pitch": 0.75
+      }
+    ]
+  },
+  "entity.pig.baby_eat": {
+    "subtitle": "subtitles.entity.baby_pig.eat",
+    "sounds": [
+      "noaddedsugar:mob/pig/baby_pig/eat1",
+      "noaddedsugar:mob/pig/baby_pig/eat2"
+    ]
+  },
+  "entity.chicken.baby_ambient": {
+    "subtitle": "subtitles.entity.baby_chicken.ambient",
+    "sounds": [
+      {
+        "name": "noaddedsugar:mob/chicken/baby_chicken/ambient1",
+        "pitch": 0.75,
+        "weight": 3
+      },
+      {
+        "name": "noaddedsugar:mob/chicken/baby_chicken/ambient2",
+        "pitch": 0.75
+      }
+    ]
+  },
+  "entity.chicken.baby_hurt": {
+    "subtitle": "subtitles.entity.baby_chicken.hurt",
+    "sounds": [
+      {
+        "name": "noaddedsugar:mob/chicken/baby_chicken/hurt1",
+        "pitch": 0.75
+      },
+      {
+        "name": "noaddedsugar:mob/chicken/baby_chicken/hurt2",
+        "pitch": 0.75
+      },
+      {
+        "name": "noaddedsugar:mob/chicken/baby_chicken/hurt3",
+        "pitch": 0.75
+      },
+      {
+        "name": "noaddedsugar:mob/chicken/baby_chicken/hurt4",
+        "pitch": 0.75
+      }
+    ]
+  },
+  "entity.chicken.baby_death": {
+    "subtitle": "subtitles.entity.baby_chicken.death",
+    "sounds": [
+      {
+        "name": "noaddedsugar:mob/chicken/baby_chicken/death",
+        "pitch": 0.75
+      }
+    ]
+  },
+  "entity.chicken.baby_step": {
+    "subtitle": "subtitles.block.generic.footsteps",
+    "sounds": [
+      {
+        "name": "noaddedsugar:mob/chicken/baby_chicken/step"
+      }
+    ]
+  },
+  "entity.chicken.baby_warm_ambient": {
+    "subtitle": "subtitles.entity.baby_chicken.ambient",
+    "sounds": [
+      {
+        "name": "noaddedsugar:mob/chicken/baby_chicken/ambient1",
+        "volume": 0.9,
+        "pitch": 0.8,
+        "weight": 3
+      },
+      {
+        "name": "noaddedsugar:mob/chicken/baby_chicken/ambient2",
+        "volume": 0.9,
+        "pitch": 0.8
+      }
+    ]
+  },
+  "entity.chicken.baby_warm_hurt": {
+    "subtitle": "subtitles.entity.baby_chicken.hurt",
+    "sounds": [
+      {
+        "name": "noaddedsugar:mob/chicken/baby_chicken/hurt1",
+        "volume": 0.92,
+        "pitch": 0.8
+      },
+      {
+        "name": "noaddedsugar:mob/chicken/baby_chicken/hurt2",
+        "volume": 0.92,
+        "pitch": 0.8
+      },
+      {
+        "name": "noaddedsugar:mob/chicken/baby_chicken/hurt3",
+        "volume": 0.92,
+        "pitch": 0.8
+      },
+      {
+        "name": "noaddedsugar:mob/chicken/baby_chicken/hurt4",
+        "volume": 0.92,
+        "pitch": 0.8
+      }
+    ]
+  },
+  "entity.chicken.baby_warm_death": {
+    "subtitle": "subtitles.entity.baby_chicken.death",
+    "sounds": [
+      {
+        "name": "noaddedsugar:mob/chicken/baby_chicken/death",
+        "volume": 0.92,
+        "pitch": 0.8
+      }
+    ]
+  },
+  "entity.chicken.baby_cold_ambient": {
+    "subtitle": "subtitles.entity.baby_chicken.ambient",
+    "sounds": [
+      {
+        "name": "noaddedsugar:mob/chicken/baby_chicken/ambient1",
+        "volume": 1.15,
+        "pitch": 0.49,
+        "weight": 3
+      },
+      {
+        "name": "noaddedsugar:mob/chicken/baby_chicken/ambient2",
+        "volume": 1.15,
+        "pitch": 0.49
+      }
+    ]
+  },
+  "entity.chicken.baby_cold_hurt": {
+    "subtitle": "subtitles.entity.baby_chicken.hurt",
+    "sounds": [
+      {
+        "name": "noaddedsugar:mob/chicken/baby_chicken/hurt1",
+        "volume": 1.15,
+        "pitch": 0.49
+      },
+      {
+        "name": "noaddedsugar:mob/chicken/baby_chicken/hurt2",
+        "volume": 1.15,
+        "pitch": 0.49
+      },
+      {
+        "name": "noaddedsugar:mob/chicken/baby_chicken/hurt3",
+        "volume": 1.15,
+        "pitch": 0.49
+      },
+      {
+        "name": "noaddedsugar:mob/chicken/baby_chicken/hurt4",
+        "volume": 1.15,
+        "pitch": 0.49
+      }
+    ]
+  },
+  "entity.chicken.baby_cold_death": {
+    "subtitle": "subtitles.entity.baby_chicken.death",
+    "sounds": [
+      {
+        "name": "noaddedsugar:mob/chicken/baby_chicken/death",
+        "volume": 1.15,
+        "pitch": 0.46
+      }
+    ]
+  },
+  "entity.horse.baby_ambient": {
+    "subtitle": "subtitles.entity.baby_horse.ambient",
+    "sounds": [
+      {
+        "name": "noaddedsugar:mob/horse/baby_horse/ambient1",
+        "pitch": 0.75
+      },
+      {
+        "name": "noaddedsugar:mob/horse/baby_horse/ambient2",
+        "pitch": 0.75,
+        "weight": 2
+      },
+      {
+        "name": "noaddedsugar:mob/horse/baby_horse/ambient3",
+        "pitch": 0.75,
+        "weight": 3
+      },
+      {
+        "name": "noaddedsugar:mob/horse/baby_horse/ambient4",
+        "pitch": 0.75,
+        "weight": 3
+      },
+      {
+        "name": "noaddedsugar:mob/horse/baby_horse/ambient5",
+        "pitch": 0.75
+      },
+      {
+        "name": "noaddedsugar:mob/horse/baby_horse/ambient6",
+        "pitch": 0.75
+      },
+      {
+        "name": "noaddedsugar:mob/horse/baby_horse/ambient7",
+        "pitch": 0.75
+      },
+      {
+        "name": "noaddedsugar:mob/horse/baby_horse/ambient8",
+        "pitch": 0.75
+      }
+    ]
+  },
+  "entity.horse.baby_hurt": {
+    "subtitle": "subtitles.entity.baby_horse.hurt",
+    "sounds": [
+      {
+        "name": "noaddedsugar:mob/horse/baby_horse/hurt1",
+        "pitch": 0.5
+      },
+      {
+        "name": "noaddedsugar:mob/horse/baby_horse/hurt2",
+        "pitch": 0.5
+      },
+      {
+        "name": "noaddedsugar:mob/horse/baby_horse/hurt3",
+        "pitch": 0.5
+      }
+    ]
+  },
+  "entity.horse.baby_death": {
+    "subtitle": "subtitles.entity.baby_horse.death",
+    "sounds": [
+      {
+        "name": "noaddedsugar:mob/horse/baby_horse/death",
+        "pitch": 0.75
+      }
+    ]
+  },
+  "entity.horse.baby_eat": {
+    "subtitle": "subtitles.entity.baby_horse.eat",
+    "sounds": [
+      {
+        "name": "noaddedsugar:mob/horse/baby_horse/eat1",
+        "pitch": 1.25
+      },
+      {
+        "name": "noaddedsugar:mob/horse/baby_horse/eat2",
+        "pitch": 1.25
+      },
+      {
+        "name": "noaddedsugar:mob/horse/baby_horse/eat3",
+        "pitch": 1.25
+      },
+      {
+        "name": "noaddedsugar:mob/horse/baby_horse/eat4",
+        "pitch": 1.25
+      },
+      "noaddedsugar:mob/horse/baby_horse/eat5"
+    ]
+  },
+  "entity.horse.baby_angry": {
+    "subtitle": "subtitles.entity.baby_horse.angry",
+    "sounds": [
+      {
+        "name": "noaddedsugar:mob/horse/baby_horse/angry",
+        "pitch": 0.75
+      }
+    ]
+  },
+  "entity.horse.baby_land": {
+    "subtitle": "subtitles.entity.generic.big_fall",
+    "sounds": [
+      {
+        "name": "noaddedsugar:mob/horse/baby_horse/land",
+        "volume": 0.5,
+        "pitch": 0.75
+      }
+    ]
+  },
+  "entity.horse.baby_step": {
+    "subtitle": "subtitles.block.generic.footsteps",
+    "sounds": [
+      {
+        "name": "noaddedsugar:mob/horse/baby_horse/step1",
+        "pitch": 0.75
+      },
+      {
+        "name": "noaddedsugar:mob/horse/baby_horse/step2",
+        "pitch": 0.75
+      },
+      {
+        "name": "noaddedsugar:mob/horse/baby_horse/step3",
+        "pitch": 0.75
+      },
+      {
+        "name": "noaddedsugar:mob/horse/baby_horse/step4",
+        "pitch": 0.75
+      },
+      {
+        "name": "noaddedsugar:mob/horse/baby_horse/step5",
+        "pitch": 0.75
+      },
+      {
+        "name": "noaddedsugar:mob/horse/baby_horse/step6",
+        "pitch": 0.75
+      }
+    ]
+  },
+  "entity.wolf.baby_ambient": {
+    "subtitle": "subtitles.entity.baby_wolf.ambient",
+    "sounds": [
+      {
+        "name": "noaddedsugar:mob/wolf/baby_wolf/ambient1",
+        "pitch": 0.75
+      },
+      {
+        "name": "noaddedsugar:mob/wolf/baby_wolf/ambient2",
+        "pitch": 0.75
+      },
+      {
+        "name": "noaddedsugar:mob/wolf/baby_wolf/ambient3",
+        "pitch": 0.75
+      },
+      {
+        "name": "noaddedsugar:mob/wolf/baby_wolf/ambient4",
+        "pitch": 0.75
+      },
+      {
+        "name": "noaddedsugar:mob/wolf/baby_wolf/ambient5",
+        "pitch": 0.75
+      },
+      {
+        "name": "noaddedsugar:mob/wolf/baby_wolf/ambient6",
+        "pitch": 0.75
+      },
+      {
+        "name": "noaddedsugar:mob/wolf/baby_wolf/ambient7",
+        "pitch": 0.75
+      },
+      {
+        "name": "noaddedsugar:mob/wolf/baby_wolf/ambient8",
+        "pitch": 0.75
+      }
+    ]
+  },
+  "entity.wolf.baby_growl": {
+    "subtitle": "subtitles.entity.baby_wolf.growl",
+    "sounds": [
+      {
+        "name": "noaddedsugar:mob/wolf/baby_wolf/angry1",
+        "pitch": 0.75
+      },
+      {
+        "name": "noaddedsugar:mob/wolf/baby_wolf/angry2",
+        "pitch": 0.75
+      },
+      {
+        "name": "noaddedsugar:mob/wolf/baby_wolf/angry3",
+        "pitch": 0.75
+      },
+      {
+        "name": "noaddedsugar:mob/wolf/baby_wolf/angry4",
+        "pitch": 0.75
+      }
+    ]
+  },
+  "entity.wolf.baby_hurt": {
+    "subtitle": "subtitles.entity.baby_wolf.hurt",
+    "sounds": [
+      {
+        "name": "noaddedsugar:mob/wolf/baby_wolf/hurt1",
+        "pitch": 0.75
+      },
+      {
+        "name": "noaddedsugar:mob/wolf/baby_wolf/hurt2",
+        "pitch": 0.75
+      },
+      {
+        "name": "noaddedsugar:mob/wolf/baby_wolf/hurt3",
+        "pitch": 0.75
+      }
+    ]
+  },
+  "entity.wolf.baby_death": {
+    "subtitle": "subtitles.entity.baby_wolf.death",
+    "sounds": [
+      {
+        "name": "noaddedsugar:mob/wolf/baby_wolf/death",
+        "pitch": 0.75
+      }
+    ]
+  },
+  "entity.wolf.baby_pant": {
+    "subtitle": "subtitles.entity.baby_wolf.pant",
+    "sounds": [
+      {
+        "name": "noaddedsugar:mob/wolf/baby_wolf/pant1",
+        "pitch": 0.75
+      },
+      {
+        "name": "noaddedsugar:mob/wolf/baby_wolf/pant2",
+        "pitch": 0.75
+      },
+      {
+        "name": "noaddedsugar:mob/wolf/baby_wolf/pant3",
+        "pitch": 0.75
+      }
+    ]
+  },
+  "entity.wolf.baby_step": {
+    "subtitle": "subtitles.block.generic.footsteps",
+    "sounds": [
+      "noaddedsugar:mob/wolf/baby_wolf/step1",
+      "noaddedsugar:mob/wolf/baby_wolf/step2",
+      "noaddedsugar:mob/wolf/baby_wolf/step3",
+      "noaddedsugar:mob/wolf/baby_wolf/step4",
+      "noaddedsugar:mob/wolf/baby_wolf/step5"
+    ]
+  },
+  "entity.wolf.baby_whine": {
+    "subtitle": "subtitles.entity.baby_wolf.whine",
+    "sounds": [
+      {
+        "name": "noaddedsugar:mob/wolf/baby_wolf/whine1",
+        "pitch": 0.75
+      },
+      {
+        "name": "noaddedsugar:mob/wolf/baby_wolf/whine2",
+        "pitch": 0.75
+      }
+    ]
+  },
+  "entity.cat.baby_ambient": {
+    "subtitle": "subtitles.entity.baby_cat.ambient",
+    "sounds": [
+      {
+        "name": "noaddedsugar:mob/cat/baby_cat/ambient1",
+        "pitch": 0.75
+      },
+      {
+        "name": "noaddedsugar:mob/cat/baby_cat/ambient2",
+        "pitch": 0.75
+      },
+      {
+        "name": "noaddedsugar:mob/cat/baby_cat/ambient3",
+        "pitch": 0.75
+      },
+      {
+        "name": "noaddedsugar:mob/cat/baby_cat/ambient4",
+        "pitch": 0.75
+      },
+      {
+        "name": "noaddedsugar:mob/cat/baby_cat/ambient5",
+        "pitch": 0.75
+      },
+      {
+        "name": "noaddedsugar:mob/cat/baby_cat/ambient6",
+        "pitch": 0.75
+      },
+      {
+        "name": "noaddedsugar:mob/cat/baby_cat/ambient7",
+        "pitch": 0.75
+      }
+    ]
+  },
+  "entity.cat.baby_hurt": {
+    "subtitle": "subtitles.entity.baby_cat.hurt",
+    "sounds": [
+      {
+        "name": "noaddedsugar:mob/cat/baby_cat/hurt1",
+        "pitch": 0.75
+      },
+      {
+        "name": "noaddedsugar:mob/cat/baby_cat/hurt2",
+        "pitch": 0.75
+      },
+      {
+        "name": "noaddedsugar:mob/cat/baby_cat/hurt3",
+        "pitch": 0.75
+      }
+    ]
+  },
+  "entity.cat.baby_death": {
+    "subtitle": "subtitles.entity.baby_cat.death",
+    "sounds": [
+      {
+        "name": "noaddedsugar:mob/cat/baby_cat/death",
+        "pitch": 0.75
+      }
+    ]
+  },
+  "entity.duck.baby_ambient": {
+    "subtitle": "subtitles.entity.duckling.ambient",
+    "sounds": [
+      {
+        "name": "noaddedsugar:mob/duck/duckling/ambient1",
+        "pitch": 0.75
+      },
+      {
+        "name": "noaddedsugar:mob/duck/duckling/ambient2",
+        "pitch": 0.75
+      }
+    ]
+  },
+  "entity.duck.baby_hurt": {
+    "subtitle": "subtitles.entity.duckling.hurt",
+    "sounds": [
+      {
+        "name": "noaddedsugar:mob/duck/duckling/hurt1",
+        "pitch": 0.75
+      },
+      {
+        "name": "noaddedsugar:mob/duck/duckling/hurt2",
+        "pitch": 0.75
+      }
+    ]
+  },
+  "entity.duck.baby_death": {
+    "subtitle": "subtitles.entity.duckling.death",
+    "sounds": [
+      {
+        "name": "noaddedsugar:mob/duck/duckling/death",
+        "pitch": 0.75
+      }
+    ]
+  },
+  "entity.bear.baby_ambient": {
+    "subtitle": "subtitles.entity.bear_cub.ambient",
+    "sounds": [
+      {
+        "name": "noaddedsugar:entity/bear/cub/ambient1",
+        "volume": 0.56,
+        "pitch": 1.0
+      },
+      {
+        "name": "noaddedsugar:entity/bear/cub/ambient2",
+        "volume": 0.56,
+        "pitch": 1.0
+      },
+      {
+        "name": "noaddedsugar:entity/bear/cub/ambient3",
+        "volume": 0.58,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "entity.bear.baby_hurt": {
+    "subtitle": "subtitles.entity.bear_cub.hurt",
+    "sounds": [
+      {
+        "name": "noaddedsugar:entity/bear/cub/hurt1",
+        "volume": 0.62,
+        "pitch": 1.0
+      },
+      {
+        "name": "noaddedsugar:entity/bear/cub/hurt2",
+        "volume": 0.6,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "entity.bear.baby_death": {
+    "subtitle": "subtitles.entity.bear_cub.death",
+    "sounds": [
+      {
+        "name": "noaddedsugar:entity/bear/cub/death",
+        "volume": 0.66,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "entity.bear.baby_snore": {
+    "subtitle": "subtitles.entity.bear_cub.snore",
+    "sounds": [
+      {
+        "name": "minecraft:mob/polarbear/idle1",
+        "volume": 0.22,
+        "pitch": 0.42
+      },
+      {
+        "name": "minecraft:mob/polarbear/idle2",
+        "volume": 0.22,
+        "pitch": 0.42
+      },
+      {
+        "name": "minecraft:mob/polarbear/idle3",
+        "volume": 0.22,
+        "pitch": 0.42
+      },
+      {
+        "name": "minecraft:mob/polarbear/idle4",
+        "volume": 0.22,
+        "pitch": 0.42
+      }
+    ]
+  }
+}

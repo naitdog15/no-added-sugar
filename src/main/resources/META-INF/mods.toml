@@ -1,0 +1,120 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
+
+[[mods]]
+modId="noaddedsugar"
+version="${mod_version}"
+displayName="Not Mine Legacy: No Added Sugar"
+authors="${mod_authors}"
+credits="Better Rabbits v1.3 rabbit model/texture resources by MrBlueYeti, used for the No Added Sugar rabbit renderer."
+description='''Not Mine Legacy: No Added Sugar — A Vanilla Backport extension that adds the new baby animal models and per-variant baby textures (starting with the pig).'''
+
+[[dependencies.noaddedsugar]]
+modId="forge"
+mandatory=true
+versionRange="${forge_version_range}"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.noaddedsugar]]
+modId="minecraft"
+mandatory=true
+versionRange="${minecraft_version_range}"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.noaddedsugar]]
+modId="notminelegacy"
+mandatory=true
+versionRange="[${mod_version},)"
+ordering="AFTER"
+side="BOTH"
+
+# Building Bridges, Vanilla Backport and Quark are independent OPTIONAL variant
+# sources. Building Bridges is the preferred resolver when present; otherwise the
+# feature reads Vanilla Backport / Quark directly. With none of the variant sources
+# present, no baby models/textures are applied (pigs render vanilla).
+# side=BOTH, not CLIENT: besides the client cub-render pipeline, BuildingBridges also gates the
+# common-side BEAR_CUB_MIXINS entry common.BearBabySoundMixin (NoAddedSugarMixinPlugin — the set
+# requires naturalist AND buildingbridges), so the dependency is real on a dedicated server too.
+[[dependencies.noaddedsugar]]
+modId="buildingbridges"
+mandatory=false
+versionRange="[${mod_version},)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.noaddedsugar]]
+modId="vanillabackport"
+mandatory=false
+versionRange="[0,)"
+ordering="AFTER"
+side="CLIENT"
+
+# side=BOTH, not CLIENT: QUARK_MIXINS is mostly client render/texture mixins, but it also contains
+# common.FoxhoundBabySoundMixin and common.ShibaBabySoundMixin, which run server-side.
+# (vanillabackport and buzzier_bees below stay CLIENT — their mixin sets are pure client render.)
+[[dependencies.noaddedsugar]]
+modId="quark"
+mandatory=false
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.noaddedsugar]]
+modId="buzzier_bees"
+mandatory=false
+versionRange="[0,)"
+ordering="AFTER"
+side="CLIENT"
+
+# Optional. Naturalist gates both the baby duck (render + AI) and bear-cub (render + sound)
+# mixin groups (mixin/NoAddedSugarMixinPlugin.java:27,109-113,121-123 → DUCK_MIXINS /
+# BEAR_CUB_MIXINS), plus the goal/brood-event code in compat/naturalist/. Each group mixes
+# common (AI/sound) and client (render) mixins → BOTH.
+[[dependencies.noaddedsugar]]
+modId="naturalist"
+mandatory=false
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"
+
+# Optional. Gates the Twilight Forest hostile-wolf/Dwarf Rabbit baby mixin group
+# (mixin/NoAddedSugarMixinPlugin.java:28,163-172 → TWILIGHTFOREST_MIXINS), which includes
+# common breeding/speed/ageable mixins alongside client render mixins → BOTH.
+[[dependencies.noaddedsugar]]
+modId="twilightforest"
+mandatory=false
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"
+
+# Optional. The Aether family gates the FlyingCow/Phyg/Aerbunny baby data+growth mixin group
+# (mixin/NoAddedSugarMixinPlugin.java:29-31,137-146 → AETHER_MIXINS; any of aether / aether_ii /
+# aetherii satisfies it, mirroring compat/aether/AetherCompat.java's own literals). Mixes common
+# (variant-data) and client (model/texture) mixins → BOTH. (The Aerbunny model-swap mixin also
+# requires BuildingBridges, which is already declared above.)
+[[dependencies.noaddedsugar]]
+modId="aether"
+mandatory=false
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.noaddedsugar]]
+modId="aether_ii"
+mandatory=false
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.noaddedsugar]]
+modId="aetherii"
+mandatory=false
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"
+
+[[mixins]]
+config="noaddedsugar.mixins.json"
