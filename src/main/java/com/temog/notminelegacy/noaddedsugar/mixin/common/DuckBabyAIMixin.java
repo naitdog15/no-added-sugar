@@ -3,11 +3,11 @@ package com.temog.notminelegacy.noaddedsugar.mixin.common;
 import com.starfish_studios.naturalist.common.entity.Duck;
 import com.temog.notminelegacy.noaddedsugar.compat.naturalist.DucklingTrainGoal;
 
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.animal.Animal;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.goal.GoalSelector;
 
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -18,20 +18,25 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * supersedes vanilla's FollowParentGoal (typically priority 5) while still yielding to
  * panic/flee goals at lower numbers.
  *
- * <p>Uses {@code targets} string + {@code extends Animal} (Duck's parent) to gain direct
- * access to {@code goalSelector} without an AT or {@code @Shadow} — the same pattern used by
- * {@code NaturalistLizardCockroachPredationMixin}. Gated on {@code naturalist} by
+ * <p>Dispatches onto vanilla {@code Mob} (registerGoals is declared directly there) with an
+ * {@code instanceof Duck} guard, rather than string-targeting the modded {@code Duck} class
+ * directly — Mixin's refmap annotation processor does not generate coverage for a
+ * vanilla-inherited method reached through a third-party class reference (confirmed both for
+ * string targets and class-literal targets), so a direct Duck target fails at runtime outside
+ * the dev environment with "could not find any targets matching 'registerGoals'". {@code
+ * goalSelector} is genuinely declared on {@code Mob} itself, so a plain {@code @Shadow} resolves
+ * fine here (no cast-based workaround needed, unlike members declared further up on
+ * {@code Entity}/{@code LivingEntity}). Gated on {@code naturalist} by
  * {@code NoAddedSugarMixinPlugin} ({@code NATURALIST_MIXINS}).
  */
-@Mixin(targets = "com.starfish_studios.naturalist.common.entity.Duck")
-public abstract class DuckBabyAIMixin extends Animal {
+@Mixin(Mob.class)
+public abstract class DuckBabyAIMixin {
 
-    protected DuckBabyAIMixin(EntityType<? extends Animal> entityType, Level level) {
-        super(entityType, level);
-    }
+    @Shadow public GoalSelector goalSelector;
 
-    @Inject(method = "registerGoals", at = @At("TAIL"), remap = false)
+    @Inject(method = "registerGoals", at = @At("TAIL"))
     private void noAddedSugar$addDucklingTrainGoal(CallbackInfo ci) {
-        this.goalSelector.addGoal(4, new DucklingTrainGoal((Duck)(Object) this));
+        if (!(((Object) this) instanceof Duck duck)) return;
+        this.goalSelector.addGoal(4, new DucklingTrainGoal(duck));
     }
 }

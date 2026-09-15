@@ -110,6 +110,8 @@ public class NoAddedSugarMixinPlugin implements IMixinConfigPlugin {
     private static final Set<String> DUCK_MIXINS = Set.of(
             PKG + "client.DuckBabyRenderMixin",
             PKG + "common.DuckBabySoundMixin",
+            PKG + "common.DuckBabyHurtDeathSoundMixin",
+            PKG + "common.DuckBabyStepSoundMixin",
             PKG + "common.DuckBabyAIMixin");
 
     /**
@@ -120,12 +122,16 @@ public class NoAddedSugarMixinPlugin implements IMixinConfigPlugin {
      */
     private static final Set<String> BEAR_CUB_MIXINS = Set.of(
             PKG + "client.BearBabyRenderMixin",
-            PKG + "common.BearBabySoundMixin");
+            PKG + "common.BearBabySoundMixin",
+            PKG + "common.BearBabyHurtDeathSoundMixin");
 
     /** Baby foxhound + shiba mixins require Quark (the entity/renderer/collar layers they target). */
     private static final Set<String> QUARK_MIXINS = Set.of(
             PKG + "common.FoxhoundBabySoundMixin",
+            PKG + "common.FoxhoundBabyHurtDeathSoundMixin",
             PKG + "common.ShibaBabySoundMixin",
+            PKG + "common.ShibaBabyHurtDeathSoundMixin",
+            PKG + "common.ShibaBabyStepSoundMixin",
             PKG + "client.FoxhoundBabyModelMixin",
             PKG + "client.FoxhoundBabyTextureMixin",
             PKG + "client.FoxhoundCollarBabyMixin",
@@ -163,6 +169,7 @@ public class NoAddedSugarMixinPlugin implements IMixinConfigPlugin {
     private static final Set<String> TWILIGHTFOREST_MIXINS = Set.of(
             PKG + "common.TwilightHostileWolfAgeableMixin",
             PKG + "common.DwarfRabbitBreedingMixin",
+            PKG + "common.DwarfRabbitBreedOffspringMixin",
             PKG + "common.DwarfRabbitBabySpeedMixin",
             PKG + "client.TfWolfBabyModelMixin",
             PKG + "client.HostileWolfBabyTextureMixin",

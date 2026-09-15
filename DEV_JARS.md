@@ -13,7 +13,7 @@ sha256 values below are of the files as staged on 2026-08-31.
 |---|---|---|---|
 | aether-1.20.1-1.5.2-neoforge.jar | compile | original workspace `modern_1.20.1/run/mods_raw/` (or `run_cached/mods_raw`) | `5cb64ab1f27e78e8338fe67f9c766578904aad9bc1f8bcc90f306ea52aea3fc5` |
 | vanillabackport-forge-1.20.1-1.1.5.1.jar | compile | original workspace `modern_1.20.1/run/mods_raw/` (or `run_cached/mods_raw`) | `31256dff6ca13abfcaf8ac44c46e5df13015e812aa92879f2f71c44447e637e0` |
-| naturalist-5.0pre5+forge-1.20.1.jar | compile | original workspace `modern_1.20.1/run/mods_raw/` | `2cb0ec1143818a4827fb3b8a1d5fc7be627a0b72632c8a19cb0a5a363ecbfe5b` |
+| naturalist-5.0pre4+forge-1.20.1.jar | compile | modrinth.com/mod/naturalist (updated 2026-09-11, was 5.0pre5) | `867c552a388691d8571d88609a93f757b14075838cfbf1d8484a60f392130903` |
 | buzzier_bees-1.20.1-6.0.1.jar | compile | original workspace `modern_1.20.1/run/mods_raw/` (or `run_cached/mods_raw`) | `65ce939890623fa6c077e0260c83f1d58ec75a35a51282b49821a4cef1512434` |
 | Quark-4.0-462.jar | compile | original workspace `modern_1.20.1/run/mods_raw/` (or `run_cached/mods_raw`) | `c90b96f049d92825c4a103721988c80d72e5ad380d17be46a0f53e114874c478` |
 | Zeta-1.0-31.jar | compile | original workspace `modern_1.20.1/run/mods_raw/` (or `run_cached/mods_raw`) | `cd1786902a79434f8fd762d741019d9c8a79725fef7e30a89c153c934e1e6a9e` |

@@ -5,7 +5,7 @@ import com.temog.notminelegacy.noaddedsugar.NoAddedSugarSounds;
 import com.temog.notminelegacy.noaddedsugar.config.NoAddedSugarConfig;
 
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -22,35 +22,36 @@ import java.util.UUID;
 /**
  * Gives Naturalist baby bears their own "cub" voice by swapping the baby's sound hooks over
  * to NAS sound events backed by custom cub oggs derived from the normal vanilla polar-bear
- * calls. Overrides ambient, hurt, and death for {@code isBaby()} bears; adults fall through
- * to Naturalist's native sound logic.
+ * calls. Handles cub speed and ambient sound here (both declared on vanilla {@code Mob});
+ * {@code getHurtSound}/{@code getDeathSound} (declared on {@code LivingEntity}, not {@code Mob})
+ * live in the sibling {@link BearBabyHurtDeathSoundMixin} — Mixin can only target one vanilla
+ * class per mixin, and {@code aiStep}/{@code getAmbientSound} vs {@code getHurtSound}/
+ * {@code getDeathSound} are declared at two different levels of the entity hierarchy.
  *
- * <p>Gated on {@code naturalist} by {@code NoAddedSugarMixinPlugin}. {@code remap = false}
- * on both the mixin and injects since Bear is a mod class (no SRG name applies). The three
- * target methods are all declared (overridden) in Bear itself, so the inject will resolve.
+ * <p>Dispatches onto vanilla {@code Mob} with an {@code instanceof Bear} guard, rather than
+ * targeting the modded {@code Bear} class directly (the original approach, and the original
+ * javadoc's claim that "Bear is a mod class, no SRG name applies" was wrong for these two
+ * methods specifically — both are real overrides of vanilla {@code Mob} methods, and Mixin's
+ * refmap annotation processor does not generate coverage for a vanilla-inherited method reached
+ * through ANY reference — string or class-literal — to a third-party class). Gated on
+ * {@code naturalist} by {@code NoAddedSugarMixinPlugin}.
  */
-@Mixin(value = Bear.class, remap = false)
+@Mixin(Mob.class)
 public abstract class BearBabySoundMixin {
 
     @Unique
     private static final UUID NAS_CUB_SPEED_UUID =
             UUID.fromString("c3a9f71b-2e84-4d56-b8f0-7a1234567890");
 
-    @Unique
-    private boolean noAddedSugar$isCub() {
-        return ((Bear) (Object) this).isBaby();
-    }
-
     /**
      * Applies a -15% transient movement-speed modifier to baby bears so cubs feel
      * noticeably slower than adults without grinding them to a halt. The modifier is
      * re-checked every aiStep (server-side only) and removed the moment the bear grows up.
-     * Bear declares aiStep itself, so this inject is safe under Mixin 0.8.5.
      */
-    @Inject(method = "aiStep", at = @At("HEAD"), remap = false)
+    @Inject(method = "aiStep", at = @At("HEAD"))
     private void noAddedSugar$cubSpeed(CallbackInfo ci) {
+        if (!(((Object) this) instanceof Bear self)) return;
         if (!NoAddedSugarConfig.BEAR_CUB_ENHANCEMENTS_ENABLED.get()) return;
-        Bear self = (Bear) (Object) this;
         if (self.level().isClientSide()) return;
 
         AttributeInstance speed = self.getAttribute(Attributes.MOVEMENT_SPEED);
@@ -67,30 +68,14 @@ public abstract class BearBabySoundMixin {
         }
     }
 
-    @Inject(method = "getAmbientSound", at = @At("HEAD"), cancellable = true, remap = false)
+    @Inject(method = "getAmbientSound", at = @At("HEAD"), cancellable = true)
     private void noAddedSugar$cubAmbient(CallbackInfoReturnable<SoundEvent> cir) {
+        if (!(((Object) this) instanceof Bear bear)) return;
         if (!NoAddedSugarConfig.BEAR_CUB_ENHANCEMENTS_ENABLED.get()) return;
-        if (noAddedSugar$isCub()) {
-            Bear bear = (Bear) (Object) this;
+        if (bear.isBaby()) {
             cir.setReturnValue(bear.isSleeping()
                     ? NoAddedSugarSounds.BEAR_BABY_SNORE.get()
                     : NoAddedSugarSounds.BEAR_BABY_AMBIENT.get());
-        }
-    }
-
-    @Inject(method = "getHurtSound", at = @At("HEAD"), cancellable = true, remap = false)
-    private void noAddedSugar$cubHurt(DamageSource source, CallbackInfoReturnable<SoundEvent> cir) {
-        if (!NoAddedSugarConfig.BEAR_CUB_ENHANCEMENTS_ENABLED.get()) return;
-        if (noAddedSugar$isCub()) {
-            cir.setReturnValue(NoAddedSugarSounds.BEAR_BABY_HURT.get());
-        }
-    }
-
-    @Inject(method = "getDeathSound", at = @At("HEAD"), cancellable = true, remap = false)
-    private void noAddedSugar$cubDeath(CallbackInfoReturnable<SoundEvent> cir) {
-        if (!NoAddedSugarConfig.BEAR_CUB_ENHANCEMENTS_ENABLED.get()) return;
-        if (noAddedSugar$isCub()) {
-            cir.setReturnValue(NoAddedSugarSounds.BEAR_BABY_DEATH.get());
         }
     }
 }

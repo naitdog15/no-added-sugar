@@ -42,7 +42,7 @@ side="BOTH"
 modId="buildingbridges"
 mandatory=false
 versionRange="[${mod_version},)"
-ordering="AFTER"
+ordering="NONE"
 side="BOTH"
 
 [[dependencies.noaddedsugar]]
