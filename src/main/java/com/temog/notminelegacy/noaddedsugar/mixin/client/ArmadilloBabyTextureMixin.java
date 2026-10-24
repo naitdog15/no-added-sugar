@@ -1,7 +1,7 @@
 package com.temog.notminelegacy.noaddedsugar.mixin.client;
 
-import com.blackgear.vanillabackport.client.level.entities.renderer.ArmadilloRenderer;
-import com.blackgear.vanillabackport.common.level.entities.armadillo.Armadillo;
+import com.blackgear.vanillabackport.client.level.renderer.entity.mob.ArmadilloRenderer;
+import com.blackgear.vanillabackport.common.level.entities.mob.animal.armadillo.Armadillo;
 
 import net.minecraft.resources.ResourceLocation;
 
@@ -21,7 +21,7 @@ public abstract class ArmadilloBabyTextureMixin {
             new ResourceLocation("noaddedsugar", "textures/entity/armadillo/armadillo_baby.png");
 
     @Inject(
-            method = "getTextureLocation(Lcom/blackgear/vanillabackport/common/level/entities/armadillo/Armadillo;)Lnet/minecraft/resources/ResourceLocation;",
+            method = "getTextureLocation(Lcom/blackgear/vanillabackport/common/level/entities/mob/animal/armadillo/Armadillo;)Lnet/minecraft/resources/ResourceLocation;",
             at = @At("HEAD"), cancellable = true, remap = false)
     private void noAddedSugar$babyArmadilloTexture(Armadillo armadillo, CallbackInfoReturnable<ResourceLocation> cir) {
         if (armadillo.isBaby()) {

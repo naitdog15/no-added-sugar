@@ -1,6 +1,6 @@
 package com.temog.notminelegacy.noaddedsugar.compat.vanillabackport;
 
-import com.blackgear.vanillabackport.common.level.entities.armadillo.Armadillo;
+import com.blackgear.vanillabackport.common.level.entities.mob.animal.armadillo.Armadillo;
 import com.temog.notminelegacy.noaddedsugar.client.animation.BabyArmadilloAnimation;
 
 import net.minecraft.client.model.HierarchicalModel;

@@ -36,7 +36,7 @@ public final class WolfVariantResolver {
     private static volatile boolean initialized;
     private static boolean vanillaBackportPresent;
 
-    // Vanilla Backport: VariantHolder.vb$getVariantHolder(LivingEntity) -> vb$getVariant() (a WolfVariant)
+    // Vanilla Backport: VariantDataHolder.getHolder(Entity) -> Optional -> vb$getVariant() (a WolfVariant)
     private static Method vbGetHolder;
     private static Method vbGetVariant;
     private static Method clientAssetPath;
@@ -72,11 +72,11 @@ public final class WolfVariantResolver {
         if (vanillaBackportPresent) {
             try {
                 Class<?> variantHolder = Class.forName(
-                        "com.blackgear.vanillabackport.common.api.variant.VariantHolder");
-                vbGetHolder = variantHolder.getMethod("vb$getVariantHolder", LivingEntity.class);
-                vbGetVariant = variantHolder.getMethod("vb$getVariant");
+                        "com.blackgear.vanillabackport.common.api.modules.mob_variant.VariantDataHolder");
+                vbGetHolder = variantHolder.getMethod("getHolder", net.minecraft.world.entity.Entity.class);
+                vbGetVariant = variantHolder.getMethod("getVariantData");
                 Class<?> clientAsset = Class.forName(
-                        "com.blackgear.vanillabackport.common.api.variant.ClientAsset");
+                        "com.blackgear.vanillabackport.common.api.modules.mob_variant.ClientAsset");
                 clientAssetPath = clientAsset.getMethod("path");
             } catch (Throwable t) {
                 vanillaBackportPresent = false;
@@ -119,11 +119,11 @@ public final class WolfVariantResolver {
 
     private static ResourceLocation vanillaBackportTexture(Wolf wolf) {
         try {
-            Object holder = vbGetHolder.invoke(null, wolf);
+            Object holder = unwrapOptional(vbGetHolder.invoke(null, wolf));
             if (holder == null) {
                 return null;
             }
-            Object variant = vbGetVariant.invoke(holder);
+            Object variant = unwrapOptional(vbGetVariant.invoke(holder));
             if (variant == null) {
                 return null;
             }
@@ -160,5 +160,10 @@ public final class WolfVariantResolver {
         } catch (Throwable t) {
             return null;
         }
+    }
+
+    /** VB 1.2.x variant accessors return Optional; unwrap reflectively (null when empty). */
+    private static Object unwrapOptional(Object value) {
+        return value instanceof java.util.Optional<?> opt ? opt.orElse(null) : value;
     }
 }

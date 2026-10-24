@@ -46,7 +46,7 @@ public final class PigVariantResolver {
 
     // Building Bridges: VariantCombinerHelper.getCombinedPigTexture(Pig)
     private static Method bbGetCombinedPigTexture;
-    // Vanilla Backport: VariantHolder.vb$getVariantHolder(LivingEntity) -> vb$getVariant() -> modelAndTexture().asset().path()
+    // Vanilla Backport: VariantDataHolder.getHolder(Entity) -> Optional -> vb$getVariant() -> modelAndTexture().asset().path()
     private static Method vbGetHolder;
     private static Method vbGetVariant;
     private static Method vbAsset;
@@ -80,13 +80,13 @@ public final class PigVariantResolver {
         if (vanillaBackportPresent) {
             try {
                 Class<?> variantHolder = Class.forName(
-                        "com.blackgear.vanillabackport.common.api.variant.VariantHolder");
-                vbGetHolder = variantHolder.getMethod("vb$getVariantHolder", LivingEntity.class);
-                vbGetVariant = variantHolder.getMethod("vb$getVariant");
+                        "com.blackgear.vanillabackport.common.api.modules.mob_variant.VariantDataHolder");
+                vbGetHolder = variantHolder.getMethod("getHolder", net.minecraft.world.entity.Entity.class);
+                vbGetVariant = variantHolder.getMethod("getVariantData");
                 Class<?> modelAndTexture = Class.forName(
-                        "com.blackgear.vanillabackport.common.api.variant.ModelAndTexture");
+                        "com.blackgear.vanillabackport.common.api.modules.mob_variant.ModelAndTexture");
                 Class<?> clientAsset = Class.forName(
-                        "com.blackgear.vanillabackport.common.api.variant.ClientAsset");
+                        "com.blackgear.vanillabackport.common.api.modules.mob_variant.ClientAsset");
                 vbAsset = modelAndTexture.getMethod("asset");
                 vbPath = clientAsset.getMethod("path");
             } catch (Throwable t) {
@@ -193,11 +193,11 @@ public final class PigVariantResolver {
 
     private static ResourceLocation vanillaBackportTexture(Pig pig) {
         try {
-            Object holder = vbGetHolder.invoke(null, pig);
+            Object holder = unwrapOptional(vbGetHolder.invoke(null, pig));
             if (holder == null) {
                 return null;
             }
-            Object variant = vbGetVariant.invoke(holder);
+            Object variant = unwrapOptional(vbGetVariant.invoke(holder));
             if (variant == null) {
                 return null;
             }
@@ -217,5 +217,10 @@ public final class PigVariantResolver {
         } catch (Throwable t) {
             return null;
         }
+    }
+
+    /** VB 1.2.x variant accessors return Optional; unwrap reflectively (null when empty). */
+    private static Object unwrapOptional(Object value) {
+        return value instanceof java.util.Optional<?> opt ? opt.orElse(null) : value;
     }
 }

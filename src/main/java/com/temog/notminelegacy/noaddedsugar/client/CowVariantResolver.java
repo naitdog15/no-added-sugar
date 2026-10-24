@@ -35,8 +35,8 @@ public final class CowVariantResolver {
     private static boolean quarkPresent;
 
     private static Method bbGetCombinedCowTexture;     // VariantCombinerHelper.getCombinedCowTexture(Cow)
-    private static Method vbGetHolder;                 // VariantHolder.vb$getVariantHolder(LivingEntity)
-    private static Method vbGetVariant;                // holder.vb$getVariant()
+    private static Method vbGetHolder;                 // VariantDataHolder.getHolder(Entity) -> Optional
+    private static Method vbGetVariant;                // holder.getVariantData() -> Optional
     private static Method vbAsset;                     // ModelAndTexture.asset()
     private static Method vbPath;                      // ClientAsset.path()
     private static final Map<Class<?>, Method> VB_MODEL_AND_TEXTURE = new ConcurrentHashMap<>();
@@ -67,13 +67,13 @@ public final class CowVariantResolver {
         if (vanillaBackportPresent) {
             try {
                 Class<?> variantHolder = Class.forName(
-                        "com.blackgear.vanillabackport.common.api.variant.VariantHolder");
-                vbGetHolder = variantHolder.getMethod("vb$getVariantHolder", LivingEntity.class);
-                vbGetVariant = variantHolder.getMethod("vb$getVariant");
+                        "com.blackgear.vanillabackport.common.api.modules.mob_variant.VariantDataHolder");
+                vbGetHolder = variantHolder.getMethod("getHolder", net.minecraft.world.entity.Entity.class);
+                vbGetVariant = variantHolder.getMethod("getVariantData");
                 Class<?> modelAndTexture = Class.forName(
-                        "com.blackgear.vanillabackport.common.api.variant.ModelAndTexture");
+                        "com.blackgear.vanillabackport.common.api.modules.mob_variant.ModelAndTexture");
                 Class<?> clientAsset = Class.forName(
-                        "com.blackgear.vanillabackport.common.api.variant.ClientAsset");
+                        "com.blackgear.vanillabackport.common.api.modules.mob_variant.ClientAsset");
                 vbAsset = modelAndTexture.getMethod("asset");
                 vbPath = clientAsset.getMethod("path");
             } catch (Throwable t) {
@@ -142,11 +142,11 @@ public final class CowVariantResolver {
 
     private static ResourceLocation vanillaBackportTexture(Cow cow) {
         try {
-            Object holder = vbGetHolder.invoke(null, cow);
+            Object holder = unwrapOptional(vbGetHolder.invoke(null, cow));
             if (holder == null) {
                 return null;
             }
-            Object variant = vbGetVariant.invoke(holder);
+            Object variant = unwrapOptional(vbGetVariant.invoke(holder));
             if (variant == null) {
                 return null;
             }
@@ -166,5 +166,10 @@ public final class CowVariantResolver {
         } catch (Throwable t) {
             return null;
         }
+    }
+
+    /** VB 1.2.x variant accessors return Optional; unwrap reflectively (null when empty). */
+    private static Object unwrapOptional(Object value) {
+        return value instanceof java.util.Optional<?> opt ? opt.orElse(null) : value;
     }
 }

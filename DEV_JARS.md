@@ -12,7 +12,8 @@ sha256 values below are of the files as staged on 2026-08-31.
 | Filename | Scope | Source location | sha256 |
 |---|---|---|---|
 | aether-1.20.1-1.5.2-neoforge.jar | compile | original workspace `modern_1.20.1/run/mods_raw/` (or `run_cached/mods_raw`) | `5cb64ab1f27e78e8338fe67f9c766578904aad9bc1f8bcc90f306ea52aea3fc5` |
-| vanillabackport-forge-1.20.1-1.1.5.1.jar | compile | original workspace `modern_1.20.1/run/mods_raw/` (or `run_cached/mods_raw`) | `31256dff6ca13abfcaf8ac44c46e5df13015e812aa92879f2f71c44447e637e0` |
+| VanillaBackport-forge-1.20.1-1.2.1.jar | compile | `../../_dev-env/mods/` (staged 2026-10-24) | `4a21209a034466f83eb1fcde3e0dff9c6aa17a6ad15889bb57561bfcd3e90b4b` |
+| Platform-forge-1.20.1-1.4.1.jar | compile (mandatory dep of VanillaBackport 1.2.1, platform [1.4,)) | `../../_dev-env/mods/` (staged 2026-10-24) | `a6822a35a4fddc7aa13f00066fb97b9766add1627f557eb9895788bfea81ce5f` |
 | naturalist-5.0pre4+forge-1.20.1.jar | compile | modrinth.com/mod/naturalist (updated 2026-09-11, was 5.0pre5) | `867c552a388691d8571d88609a93f757b14075838cfbf1d8484a60f392130903` |
 | buzzier_bees-1.20.1-6.0.1.jar | compile | original workspace `modern_1.20.1/run/mods_raw/` (or `run_cached/mods_raw`) | `65ce939890623fa6c077e0260c83f1d58ec75a35a51282b49821a4cef1512434` |
 | Quark-4.0-462.jar | compile | original workspace `modern_1.20.1/run/mods_raw/` (or `run_cached/mods_raw`) | `c90b96f049d92825c4a103721988c80d72e5ad380d17be46a0f53e114874c478` |

@@ -1,7 +1,7 @@
 package com.temog.notminelegacy.noaddedsugar.mixin.client;
 
-import com.blackgear.vanillabackport.client.level.entities.renderer.ArmadilloRenderer;
-import com.blackgear.vanillabackport.common.level.entities.armadillo.Armadillo;
+import com.blackgear.vanillabackport.client.level.renderer.entity.mob.ArmadilloRenderer;
+import com.blackgear.vanillabackport.common.level.entities.mob.animal.armadillo.Armadillo;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.temog.notminelegacy.noaddedsugar.compat.vanillabackport.BabyArmadilloModel;
 import com.temog.notminelegacy.noaddedsugar.compat.vanillabackport.VbArmadilloCompat;

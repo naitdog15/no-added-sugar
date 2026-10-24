@@ -32,6 +32,8 @@ public class NoAddedSugarMixinPlugin implements IMixinConfigPlugin {
     private static final String BUILDINGBRIDGES_MODID = "buildingbridges";
 
     private static final String PKG = "com.temog.notminelegacy.noaddedsugar.mixin.";
+    private static final String ARMADILLO_RENDERER_RESOURCE = "com/blackgear/vanillabackport/client/level/renderer/entity/mob/ArmadilloRenderer.class";
+    private static boolean armadilloSkipLogged = false;
 
     /**
      * Plain vanilla-feature backports — always applied. Includes the baby sounds, the vanilla baby
@@ -209,7 +211,17 @@ public class NoAddedSugarMixinPlugin implements IMixinConfigPlugin {
             return EarlyModCheck.isModLoadedEarlySafe(TWILIGHTFOREST_MODID);
         }
         if (VANILLABACKPORT_MIXINS.contains(mixinClassName)) {
-            return EarlyModCheck.isModLoadedEarlySafe(VANILLABACKPORT_MODID);
+            if (!EarlyModCheck.isModLoadedEarlySafe(VANILLABACKPORT_MODID)) {
+                return false;
+            }
+            if (!armadilloRendererPresent()) {
+                if (!armadilloSkipLogged) {
+                    armadilloSkipLogged = true;
+                    org.apache.logging.log4j.LogManager.getLogger("NoAddedSugar").info("Skipping Armadillo baby mixins: ArmadilloRenderer class not found in installed Vanilla Backport");
+                }
+                return false;
+            }
+            return true;
         }
         if (AETHER_MIXINS.contains(mixinClassName)) {
             return EarlyModCheck.isModLoadedEarlySafe(AETHER_MODID)
@@ -225,6 +237,15 @@ public class NoAddedSugarMixinPlugin implements IMixinConfigPlugin {
         // Pig/cow model + texture babies require a variant source (Vanilla Backport or Quark).
         return EarlyModCheck.isModLoadedEarlySafe(VANILLABACKPORT_MODID)
                 || EarlyModCheck.isModLoadedEarlySafe(QUARK_MODID);
+    }
+
+    private static boolean armadilloRendererPresent() {
+        ClassLoader cl = Thread.currentThread().getContextClassLoader();
+        if (cl != null && cl.getResource(ARMADILLO_RENDERER_RESOURCE) != null) {
+            return true;
+        }
+        ClassLoader own = NoAddedSugarMixinPlugin.class.getClassLoader();
+        return own != null && own.getResource(ARMADILLO_RENDERER_RESOURCE) != null;
     }
 
     @Override

@@ -10,6 +10,9 @@ authors="${mod_authors}"
 credits="Better Rabbits v1.3 rabbit model/texture resources by MrBlueYeti, used for the No Added Sugar rabbit renderer."
 description='''Not Mine Legacy: No Added Sugar — A Vanilla Backport extension that adds the new baby animal models and per-variant baby textures (starting with the pig).'''
 
+[modproperties.noaddedsugar]
+nmlBuiltAgainst="1.1.0"
+
 [[dependencies.noaddedsugar]]
 modId="forge"
 mandatory=true
@@ -27,7 +30,7 @@ side="BOTH"
 [[dependencies.noaddedsugar]]
 modId="notminelegacy"
 mandatory=true
-versionRange="[${mod_version},)"
+versionRange="[1.0.0,)"
 ordering="AFTER"
 side="BOTH"
 
@@ -48,7 +51,7 @@ side="BOTH"
 [[dependencies.noaddedsugar]]
 modId="vanillabackport"
 mandatory=false
-versionRange="[0,)"
+versionRange="[1.2.1,)"
 ordering="AFTER"
 side="CLIENT"
 

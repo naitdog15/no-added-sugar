@@ -64,13 +64,13 @@ public final class ChickenVariantResolver {
         if (vanillaBackportPresent) {
             try {
                 Class<?> variantHolder = Class.forName(
-                        "com.blackgear.vanillabackport.common.api.variant.VariantHolder");
-                vbGetHolder = variantHolder.getMethod("vb$getVariantHolder", LivingEntity.class);
-                vbGetVariant = variantHolder.getMethod("vb$getVariant");
+                        "com.blackgear.vanillabackport.common.api.modules.mob_variant.VariantDataHolder");
+                vbGetHolder = variantHolder.getMethod("getHolder", net.minecraft.world.entity.Entity.class);
+                vbGetVariant = variantHolder.getMethod("getVariantData");
                 Class<?> modelAndTexture = Class.forName(
-                        "com.blackgear.vanillabackport.common.api.variant.ModelAndTexture");
+                        "com.blackgear.vanillabackport.common.api.modules.mob_variant.ModelAndTexture");
                 Class<?> clientAsset = Class.forName(
-                        "com.blackgear.vanillabackport.common.api.variant.ClientAsset");
+                        "com.blackgear.vanillabackport.common.api.modules.mob_variant.ClientAsset");
                 vbAsset = modelAndTexture.getMethod("asset");
                 vbPath = clientAsset.getMethod("path");
             } catch (Throwable t) {
@@ -161,11 +161,11 @@ public final class ChickenVariantResolver {
 
     private static ResourceLocation vanillaBackportTexture(Chicken chicken) {
         try {
-            Object holder = vbGetHolder.invoke(null, chicken);
+            Object holder = unwrapOptional(vbGetHolder.invoke(null, chicken));
             if (holder == null) {
                 return null;
             }
-            Object variant = vbGetVariant.invoke(holder);
+            Object variant = unwrapOptional(vbGetVariant.invoke(holder));
             if (variant == null) {
                 return null;
             }
@@ -185,5 +185,10 @@ public final class ChickenVariantResolver {
         } catch (Throwable t) {
             return null;
         }
+    }
+
+    /** VB 1.2.x variant accessors return Optional; unwrap reflectively (null when empty). */
+    private static Object unwrapOptional(Object value) {
+        return value instanceof java.util.Optional<?> opt ? opt.orElse(null) : value;
     }
 }
